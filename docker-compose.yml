@@ -78,11 +78,9 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?DOMAIN is required}
     ports:
-      # Порт 80 на этой площадке занят nginx с Zabbix, поэтому публикуем только
-      # 443: сертификат выпускается проверкой TLS-ALPN-01, ей порт 80 не нужен.
-      # Когда 80 освободится, верните сюда "80:80" — редирект на HTTPS уже
-      # подготовлен в Caddyfile.
-      - "443:443"
+      # Фаза 2 миграции: TLS снаружи терминирует edge Caddy, а этот контейнер
+      # слушает :80 внутри и доступен только на 127.0.0.1:8443.
+      - "127.0.0.1:8443:80"
     volumes:
       - ./ops/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
