@@ -10,6 +10,13 @@ group = "com.notescout"
 version = "0.1.0"
 description = "NoteScout API"
 
+// Testcontainers задан явно, чтобы не зависеть от версии в BOM Spring Boot:
+// в Boot 3.5.3 там 1.21.2, а на GitHub-раннере с Docker 29 она падает
+// (IllegalStateException в DockerClientProviderStrategy — «Docker не найден»).
+// Исправление в апстриме — 1.21.4. Ниже не откатывать: 1.21.4 — минимальная
+// версия, совместимая с Docker 29.
+extra["testcontainers.version"] = "1.21.4"
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
